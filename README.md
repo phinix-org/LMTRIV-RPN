@@ -1,3 +1,9 @@
+---
+position: 0110
+hide_from_menu: false
+---
+
+
 <!--
 Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
 Path: https://gitlab.stn.pl/-/ide/project/phinix/lmtriv-rpn/
@@ -41,7 +47,7 @@ This repository implements the software kernel for **Problem 003** (*Problemat 0
 ## Repository Structure & Engineering Rules
 
 * **Directory Layout:** See [`PROJECT_TREE.md`](./PROJECT_TREE.md) for the current module map and file hierarchy.
-* **Coding & Audit Standards:** All modules adhere to strict object-oriented encapsulation, closed symbol dictionaries (`SymbolDictionary`), immutability of approved modules, and mandatory file headers/footers. See [`CODING_STANDARDS_pl.md`](./CODING_STANDARDS_pl.md) and [`CODING_STANDARDS_en.md`](./CODING_STANDARDS_en.md).
+* **Coding & Audit Standards:** All modules adhere to strict object-oriented encapsulation, closed symbol dictionaries (`SymbolDictionary`), immutability of approved modules, and mandatory file headers/footers. See [`CODING_STANDARDS.pl.md`](./CODING_STANDARDS.pl.md) and [`CODING_STANDARDS.en.md`](./CODING_STANDARDS.en.md).
 
 ---
 
