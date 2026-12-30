@@ -1,0 +1,95 @@
+# Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
+# Path: config/
+# File: base_alphabet.yaml
+# Version: 0.1.0
+# Created: 2026-12-30
+# Last Modified: 2026-12-30
+# Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
+
+alphabet:
+  constants:
+    - token: "V"
+      category: "s"
+      description: "Prawda (Verum) - stan biegunowy"
+    - token: "U"
+      category: "s"
+      description: "Nieoznaczonosc (Unknown / Undetermined) - wezel interferencyjny"
+    - token: "F"
+      category: "s"
+      description: "Falsz (Falsum) - stan biegunowy"
+
+  primitive_functors:
+    - token: "E"
+      category: "s/(s,s)"
+      description: "Pierwotna rownowaznosc trynarna (Prototetyka)"
+    - token: "B_V"
+      category: "s/s"
+      description: "Filtr biegunowy Prawdy (operator asymetryczny)"
+    - token: "S_int"
+      category: "s/(s,s)"
+      description: "Superpozycja interferencyjna fal (wyprowadza U z V i F)"
+    - token: "ε"
+      category: "s/(n,n)"
+      description: "Pierwotny funktor 'jest' (Ontologia Lesniewskiego)"
+    - token: "cz"
+      category: "s/(n,n)"
+      description: "Pierwotny funktor 'jest czescia wlasciwa' (Mereologia)"
+
+  combinators:
+    - token: "DUP"
+      description: "Kombinator W: powiela wierzchni element stosu (a -> a a)"
+    - token: "SWAP"
+      description: "Kombinator C: zamienia dwa wierzchnie elementy (a b -> b a)"
+    - token: "OVER"
+      description: "Kombinator S': kopiuje drugi element na szczyt (a b -> a b a)"
+    - token: "ROT"
+      description: "Kombinator B': rotuje trzy wierzchnie elementy (a b c -> b c a)"
+    - token: "DROP"
+      description: "Kombinator K: zdejmuje wierzchni element (a b -> a)"
+
+  quantifiers:
+    - token: "Π"
+      description: "Kwantyfikator ogolny Lesniewskiego (wymaga poprzednika wiazacego @x)"
+
+  variables:
+    - token: "p"
+      category: "s"
+      description: "Zmienna zdaniowa p"
+    - token: "q"
+      category: "s"
+      description: "Zmienna zdaniowa q"
+    - token: "r"
+      category: "s"
+      description: "Zmienna zdaniowa r"
+    - token: "u"
+      category: "s"
+      description: "Zmienna zdaniowa u"
+    - token: "v"
+      category: "s"
+      description: "Zmienna zdaniowa v"
+    - token: "w"
+      category: "s"
+      description: "Zmienna zdaniowa w"
+    - token: "A"
+      category: "n"
+      description: "Zmienna nazwowa / konkret A"
+    - token: "b"
+      category: "n"
+      description: "Zmienna nazwowa / konkret b"
+    - token: "X"
+      category: "n"
+      description: "Swiadek konkretny X"
+    - token: "Y"
+      category: "n"
+      description: "Swiadek konkretny Y"
+    - token: "Z"
+      category: "n"
+      description: "Swiadek konkretny Z"
+    - token: "P"
+      category: "n"
+      description: "Calosc mereologiczna P"
+    - token: "Q"
+      category: "n"
+      description: "Calosc mereologiczna Q"
+
+# End of base_alphabet.yaml
