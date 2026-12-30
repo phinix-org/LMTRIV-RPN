@@ -1,3 +1,8 @@
+---
+position: 0130
+hide_from_menu: false
+---
+
 <!--
 Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
 Path: /
