@@ -4,10 +4,10 @@ hide_from_menu: false
 ---
 
 <!--
-Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
+Project: LMTRIV-RPN
 Path: /
 File: AI_CONTEXT.md
-Version: 0.3.0
+Version: 0.7.0
 Created: 2026-12-29
 Last Modified: 2026-12-30
 Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
@@ -15,57 +15,20 @@ Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
 
 # AI_CONTEXT.md — Session Checkpoint & API Map
 
-This checkpoint file (`[Session-Context-Checkpoint:]`) records the active repository state, relative file paths, and the public class/method contract map (`API Surface`) at the completion of **Phase 1 (Technical Envelope)**.
+Current stage: **Stage 4 Complete — Reference Kernel & End-to-End Benchmarks (`lmtriv -b`) Verified** (`[RPN-STEP-085]`).
 
----
+## 1. Complete Verified Architecture (`main` branch)
 
-## 1. Repository Coordinates & Tracked Files
+* **Phase 1 (Technical Envelope):** `pyproject.toml`, `config/base_alphabet.yaml`, `core/exceptions.py`, `core/categories.py`, `core/dictionary.py`, `core/orchestrator.py`, `cli/lmtriv_rpn.py` (`v0.2.0`), `sandbox/yaml_loader.py`, `tests/test_phase1_envelope.py`.
+* **Phase 2 (RPN Syntax & AST):** `core/ast_nodes.py`, `core/stack_ops.py`, `core/quantifier_ops.py`, `core/parser.py`, `tests/test_phase2_parser.py`.
+* **Phase 3 (Proof Notebook & 5 Directives):** `core/notebook.py`, `core/directives_core.py`, `core/directive_def.py` (`v0.1.2`), `core/directive_ext.py`, `tests/test_phase3_directives.py`.
+* **Phase 4 (16 Dot Gates [2x2] & L3 Auditor):** `core/gates_2x2.py`, `core/oracle_l3.py`, `tests/test_phase4_semantics.py`.
+* **Stage 4 (End-to-End Benchmarks):** `sandbox/benchmark_runner.py` (`LmtrivBenchmarkRunner.run_all()`), CLI flag `-b / --benchmark` (`lmtriv -b`).
 
-* **Base Raw URL:** `https://stn.pl`
-* **Active Branch:** `main`
-* **Current Step:** `[RPN-STEP-032]` — Phase 1 Complete (Ready for Commit & Phase 2 Start)
-
-| Relative Path | Version | Status | Description |
-| :--- | :--- | :--- | :--- |
-| `README.md` / `README_pl.md` | `0.1.0` | `HUMAN-VERIFIED` | Main project documentation |
-| `PROJECT_TREE.md` | `0.3.0` | `AGENT-GEN` | Canonical directory structure |
-| `CODING_STANDARDS_pl.md` / `_en.md` | `0.3.0` | `HUMAN-VERIFIED` | Engineering & audit standards |
-| `AI_CONTEXT.md` | `0.3.0` | `AGENT-GEN` | Session context & API surface map |
-| `pyproject.toml` | `0.1.0` | `AGENT-GEN` | CLI entry points (`lmtriv-rpn`, `lmtriv`) |
-| `config/base_alphabet.yaml` | `0.1.0` | `AGENT-GEN` | Declarative base alphabet (27 tokens) |
-| `core/exceptions.py` | `0.1.0` | `AGENT-GEN` | Closed exception hierarchy (`LmtrivError`) |
-| `core/categories.py` | `0.1.0` | `AGENT-GEN` | Ajdukiewicz categories (`AjdukiewiczCategory`) |
-| `core/dictionary.py` | `0.1.0` | `AGENT-GEN` | Closed symbol registry (`SymbolDictionary`) |
-| `core/orchestrator.py` | `0.1.0` | `AGENT-GEN` | Session coordinator (`LmtrivOrchestrator`) |
-| `cli/lmtriv_rpn.py` | `0.1.0` | `AGENT-GEN` | Terminal runner (`LmtrivCliRunner`) |
-| `sandbox/yaml_loader.py` | `0.1.0` | `AGENT-GEN` | Outer-layer YAML loader (`YamlConfigLoader`) |
-| `tests/test_phase1_envelope.py` | `0.1.0` | `AGENT-GEN` | Phase 1 unit tests (`TestPhase1Envelope`) |
-
----
-
-## 2. Public Class & Method Contract Map (`API Surface`)
-
-* **`core/exceptions.py`**: `LmtrivError(message, token)`, `UnknownSymbolError`, `SymbolAlreadyExistsError`, `CategoryMismatchError`, `StackUnderflowError`, `DirectiveViolationError`, `SemanticLeakageError`.
-* **`core/categories.py`**: `AjdukiewiczCategory(result, args, atom)` — `.sentence()`, `.name()`, `.functor(result, args)`, `.from_notation(notation)`, `.apply(given_args)`, `.is_atomic()`, `.arity()`.
-* **`core/dictionary.py`**: `SymbolRole(Enum)`, `SymbolEntry(token, role, category, definition, description)`, `SymbolDictionary` — `.register(...)`, `.get(token)`, `.contains(token)`, `.list_by_role(role)`, `.total_count()`.
-* **`core/orchestrator.py`**: `SessionSnapshot(...)`, `LmtrivOrchestrator(dictionary, session_id)` — `.record_step(message)`, `.get_trace()`, `.snapshot()`, `.inspect_symbol(token)`.
-* **`sandbox/yaml_loader.py`**: `YamlConfigLoader(config_path)` — `.load_into(dictionary)`.
-* **`cli/lmtriv_rpn.py`**: `LmtrivCliRunner(argv)` — `.run() -> int`, `.entrypoint() -> None`.
-
----
-
-## 3. Recommended Commit Message (`[Commit-Discipline:]`)
+## 2. Recommended Commit Message
 
 ```text
-[RPN-STEP-032] Implement Phase 1 technical envelope, dictionary, orchestrator, and lmtriv CLI
+[RPN-STEP-085] Add LmtrivBenchmarkRunner, CLI -b flag, and finalize v0.1.0 reference verifier
 ```
-
----
-
-## 4. Next Planned Atomic Steps (Phase 2: RPN Syntax & AST)
-
-1. Implement `core/ast_nodes.py` + `docs/08_ast_nodes_pl.md` & `docs/08_ast_nodes_en.md`.
-2. Implement `core/parser.py` + `docs/09_parser_pl.md` & `docs/09_parser_en.md`.
-3. Implement `tests/test_phase2_parser.py` + bilingual docs.
 
 <!-- End of AI_CONTEXT.md -->
