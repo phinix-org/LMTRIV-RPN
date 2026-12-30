@@ -1,7 +1,7 @@
 # Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
 # Path: cli/
 # File: lmtriv_rpn.py
-# Version: 0.1.0
+# Version: 0.2.0
 # Created: 2026-12-30
 # Last Modified: 2026-12-30
 # Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
@@ -16,7 +16,7 @@ from core.dictionary import SymbolDictionary
 from core.exceptions import LmtrivError
 from core.orchestrator import LmtrivOrchestrator, SessionSnapshot
 from sandbox.yaml_loader import YamlConfigLoader
-
+from sandbox.benchmark_runner import LmtrivBenchmarkRunner
 
 class LmtrivCliRunner:
     """Hermetyczna klasa uruchamiająca sesję LMTRIV-RPN z poziomu terminala.
@@ -43,6 +43,10 @@ class LmtrivCliRunner:
                 dictionary=dictionary,
                 session_id=args.session,
             )
+            if args.benchmark:
+                for line in LmtrivBenchmarkRunner(dictionary).run_all():
+                    print(line)
+                return 0
             if args.inspect:
                 print(orchestrator.inspect_symbol(args.inspect))
                 return 0
@@ -51,7 +55,6 @@ class LmtrivCliRunner:
         except LmtrivError as exc:
             print(f"[LMTRIV-ERROR] {exc}", file=sys.stderr)
             return 1
-
     def _build_parser(self) -> argparse.ArgumentParser:
         """Buduje deterministyczny parser flag wiersza poleceń."""
         parser: argparse.ArgumentParser = argparse.ArgumentParser(
@@ -75,6 +78,12 @@ class LmtrivCliRunner:
             "--inspect",
             default="",
             help="Wyświetla definicję i kategorię Ajdukiewicza wskazanego symbolu ze słownika",
+        )
+        parser.add_argument(
+            "-b", 
+            "--benchmark", 
+            action="store_true", 
+            help="Uruchamia benchmarki",
         )
         return parser
 
