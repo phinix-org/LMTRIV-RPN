@@ -1,0 +1,45 @@
+# Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
+# Path: config/
+# File: axioms_ontology_mereo.yaml
+# Version: 0.2.2
+# Created: 2026-12-31
+# Last Modified: 2026-12-31
+# Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
+
+axioms:
+  - id: "O1_ONTOLOGY_SINGLE"
+    tokens: "A b ε A A ε K"
+    description: "Warunek jednostkowosci Ontologii: jesli A jest b, to A jest A"
+  - id: "O2_ONTOLOGY_TRANS"
+    tokens: "A b ε b X ε K A X ε C_imp"
+    description: "Przechodniosc funktora 'jest' w Ontologii Lesniewskiego"
+  - id: "M1_MEREO_ASYM"
+    tokens: "P Q cz Q P cz N C_imp"
+    description: "Antysymetria czesci wlasciwej: jesli P cz Q, to nie (Q cz P)"
+  - id: "M2_MEREO_TRANS"
+    tokens: "P Q cz Q X cz K P X cz C_imp"
+    description: "Przechodniosc relacji czesci wlasciwej w Mereologii"
+
+definitions:
+  - id: "DO1_ONTOLOGY_EQUAL"
+    symbol: "="
+    category: "s/(n,n)"
+    tokens: "OVER OVER ε ROT ROT SWAP ε K"
+    description: "Rownosc nazwowa Lesniewskiego: A = b wtw (A jest b) i (b jest A)"
+  - id: "DM1_MEREO_INGREDIENS"
+    symbol: "ing"
+    category: "s/(n,n)"
+    tokens: "OVER OVER cz ROT ROT = A_alt"
+    description: "Ingrediens (czesc niewlasciwa): P ing Q wtw (P cz Q) lub (P = Q)"
+  - id: "DM2_MEREO_EXTERNAL"
+    symbol: "zw"
+    category: "s/(n,n)"
+    tokens: "SWAP X SWAP ing SWAP X SWAP ing K @X Π N"
+    description: "Zewnetrznosc (rozlacznosc): P zw Q wtw nie istnieje wspolny ingrediens X"
+  - id: "DM3_MEREO_CLASS"
+    symbol: "Kl"
+    category: "s/(n,n)"
+    tokens: "OVER OVER ing ROT ROT SWAP X SWAP ε SWAP X SWAP ing C_imp @X Π K"
+    description: "Klasa mereologiczna (zbior kolektywny konkretow bez zbioru pustego)"
+
+# End of axioms_ontology_mereo.yaml

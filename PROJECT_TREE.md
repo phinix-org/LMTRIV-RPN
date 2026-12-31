@@ -7,7 +7,7 @@ hide_from_menu: false
 Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
 Path: /
 File: PROJECT_TREE.md
-Version: 0.6.0
+Version: 0.9.0
 Created: 2026-12-28
 Last Modified: 2026-12-30
 Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
@@ -31,8 +31,8 @@ lmtriv-rpn/
 │
 ├── config/                          # Declarative YAML dictionaries, axioms, and benchmark scenarios
 │   ├── base_alphabet.yaml           # Primitive constants (V, U, F), functors, combinators & variables
-│   ├── axioms_protothetic.yaml      # [PLANNED] Initial axioms (A1–A4) and derived definitions (D1–D9)
-│   └── axioms_ontology_mereo.yaml   # [PLANNED] Ontology (ε, =) and Mereology (cz, ing, zw, Kl) schemas
+│   ├── axioms_protothetic.yaml      # Initial axioms (A1–A4) and derived definitions (D1–D9) in RPN
+│   └── axioms_ontology_mereo.yaml   # Ontology (ε, =) and Mereology (cz, ing, zw, Kl) schemas in RPN
 │
 ├── core/                            # Zero-trust syntactic proof kernel (strictly class-based, zero I/O)
 │   ├── __init__.py                  # Package marker
@@ -54,19 +54,20 @@ lmtriv-rpn/
 ├── cli/                             # Terminal entry-point layer ([Entry-Point-Isolation:])
 │   ├── __init__.py                  # Package marker
 │   └── lmtriv_rpn.py                # LmtrivCliRunner (__main__, v0.2.0: exposed as 'lmtriv-rpn', 'lmtriv', flag '-b')
-
 │
 ├── sandbox/                         # Outer I/O adapters and integration benchmarks
 │   ├── __init__.py                  # Package marker
 │   ├── yaml_loader.py               # Outer-layer YAML reader populating SymbolDictionary (zero core I/O)
+│   ├── axiom_loader.py              # YamlAxiomLoader reading YAML axioms & definitions into ProofNotebook
 │   └── benchmark_runner.py          # LmtrivBenchmarkRunner (automated Protothetic & 16 dot gates benchmarks)
 │
 ├── tests/                           # Class-based unittest regression suites ([Test-First-Protocol:])
 │   ├── __init__.py                  # Package marker
-│   ├── test_phase1_envelope.py      # Phase 1 tests (categories, dictionary, YAML loader, orchestrator, CLI)
+│   ├── test_phase1_envelope.py      # Phase 1 tests (categories, closed dictionary, CLI & YAML loader, orchestrator)
 │   ├── test_phase2_parser.py        # Phase 2 tests (AST, combinators, quantifier, alpha-ops)
 │   ├── test_phase3_directives.py    # Phase 3 tests (ProofNotebook & 5 directives: Det, Sub, Dis, Def, Ext)
-│   └── test_phase4_semantics.py     # Phase 4 tests (16 dot gates [2x2], S_int interference & no-hardcode guard)
+│   ├── test_phase4_semantics.py     # Phase 4 tests (16 dot gates [2x2], S_int interference & no-hardcode guard)
+│   └── test_phase5_axioms.py        # Phase 5 tests (full Protothetic D1-D9, Ontology & Mereology YAML suites)
 │
 └── docs/                            # Bilingual MkDocs specifications & Mermaid graphs (_pl.md / _en.md)
     ├── 01_exceptions_pl.md          # Specification of core/exceptions.py (Polish)
@@ -102,7 +103,12 @@ lmtriv-rpn/
     ├── 16_test_phase4.pl.md         # Specification of tests/test_phase4_semantics.py (Polish)
     ├── 16_test_phase4.en.md         # Specification of tests/test_phase4_semantics.py (English)
     ├── 17_benchmark_runner.pl.md    # Specification of sandbox/benchmark_runner.py (Polish)
-    └── 17_benchmark_runner.en.md    # Specification of sandbox/benchmark_runner.py (English)
+    ├── 17_benchmark_runner.en.md    # Specification of sandbox/benchmark_runner.py (English)
+    ├── 18_axiom_loader.pl.md        # Specification of sandbox/axiom_loader.py (Polish)
+    ├── 18_axiom_loader.en.md        # Specification of sandbox/axiom_loader.py (English)
+    ├── 19_test_phase5.pl.md         # Specification of tests/test_phase5_axioms.py (Polish)
+    └── 19_test_phase5.en.md         # Specification of tests/test_phase5_axioms.py (English)
+
 
     
 ```
