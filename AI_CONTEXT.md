@@ -7,28 +7,29 @@ hide_from_menu: false
 Project: LMTRIV-RPN
 Path: /
 File: AI_CONTEXT.md
-Version: 0.7.0
+Version: 0.9.0
 Created: 2026-12-29
-Last Modified: 2026-12-30
+Last Modified: 2026-12-31
 Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
 -->
 
 # AI_CONTEXT.md — Session Checkpoint & API Map
 
-Current stage: **Stage 4 Complete — Reference Kernel & End-to-End Benchmarks (`lmtriv -b`) Verified** (`[RPN-STEP-085]`).
+Current stage: **Phase 5 Complete — Full Protothetic (A1–A4, D1–D9), Ontology (ε, =), and Mereology (cz, ing, zw, Kl) Verified (`v0.2.0`)** (`[RPN-STEP-106]`).
 
-## 1. Complete Verified Architecture (`main` branch)
+## 1. Completed Phases (`main` branch)
 
-* **Phase 1 (Technical Envelope):** `pyproject.toml`, `config/base_alphabet.yaml`, `core/exceptions.py`, `core/categories.py`, `core/dictionary.py`, `core/orchestrator.py`, `cli/lmtriv_rpn.py` (`v0.2.0`), `sandbox/yaml_loader.py`, `tests/test_phase1_envelope.py`.
-* **Phase 2 (RPN Syntax & AST):** `core/ast_nodes.py`, `core/stack_ops.py`, `core/quantifier_ops.py`, `core/parser.py`, `tests/test_phase2_parser.py`.
-* **Phase 3 (Proof Notebook & 5 Directives):** `core/notebook.py`, `core/directives_core.py`, `core/directive_def.py` (`v0.1.2`), `core/directive_ext.py`, `tests/test_phase3_directives.py`.
-* **Phase 4 (16 Dot Gates [2x2] & L3 Auditor):** `core/gates_2x2.py`, `core/oracle_l3.py`, `tests/test_phase4_semantics.py`.
-* **Stage 4 (End-to-End Benchmarks):** `sandbox/benchmark_runner.py` (`LmtrivBenchmarkRunner.run_all()`), CLI flag `-b / --benchmark` (`lmtriv -b`).
+* **Phases 1–4 (`v0.1.0` — `HUMAN-VERIFIED`):** Full syntactic kernel (`core/`), CLI runner (`cli/lmtriv_rpn.py`), 16 dot gates `[2x2]`, ternary semantic auditor, and `LmtrivBenchmarkRunner` (`lmtriv -b`).
+* **Phase 5 (`v0.2.0` — `AGENT-GEN`):**
+  * `config/axioms_protothetic.yaml` (`v0.2.2`) — Full Ternary Protothetic axioms (`A1–A4`) and definitions (`D1–D9`: `N, I_op, B_F, K, A_alt, C_imp, B, J, X_bin`).
+  * `config/axioms_ontology_mereo.yaml` (`v0.2.2`) — Full Ontology (`ε, =`) and Mereology (`cz, ing, zw, Kl`) schemas.
+  * `sandbox/axiom_loader.py` (`v0.1.0`) — `YamlAxiomLoader(yaml_path).load_into(dictionary, notebook)`.
+  * `tests/test_phase5_axioms.py` (`v0.2.0`) — `TestPhase5Axioms` (16/16 tests `OK`).
 
 ## 2. Recommended Commit Message
 
 ```text
-[RPN-STEP-085] Add LmtrivBenchmarkRunner, CLI -b flag, and finalize v0.1.0 reference verifier
+[RPN-STEP-106] Complete Phase 5 full Protothetic (D1-D9), Ontology, and Mereology YAML suites
 ```
 
 <!-- End of AI_CONTEXT.md -->
