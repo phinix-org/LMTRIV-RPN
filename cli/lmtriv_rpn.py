@@ -1,7 +1,7 @@
 # Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
 # Path: cli/
 # File: lmtriv_rpn.py
-# Version: 0.2.0
+# Version: 0.3.0
 # Created: 2026-12-30
 # Last Modified: 2026-12-30
 # Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
@@ -17,6 +17,8 @@ from core.exceptions import LmtrivError
 from core.orchestrator import LmtrivOrchestrator, SessionSnapshot
 from sandbox.yaml_loader import YamlConfigLoader
 from sandbox.benchmark_runner import LmtrivBenchmarkRunner
+from sandbox.axiom_loader import YamlAxiomLoader
+from core.notebook import ProofNotebook
 
 class LmtrivCliRunner:
     """Hermetyczna klasa uruchamiająca sesję LMTRIV-RPN z poziomu terminala.
@@ -46,6 +48,13 @@ class LmtrivCliRunner:
             if args.benchmark:
                 for line in LmtrivBenchmarkRunner(dictionary).run_all():
                     print(line)
+                return 0
+            if args.prove:
+                notebook = ProofNotebook()
+                loaded = YamlAxiomLoader(Path(args.prove)).load_into(dictionary, notebook)
+                print(f"=== LMTRIV-RPN PROVE: {args.prove} (wpisy: {loaded}) ===")
+                for entry in notebook.all_entries():
+                    print(f"  [{entry.index:03d}] ({entry.rule}) {' '.join(entry.ast.to_rpn())}")
                 return 0
             if args.inspect:
                 print(orchestrator.inspect_symbol(args.inspect))
@@ -85,6 +94,7 @@ class LmtrivCliRunner:
             action="store_true", 
             help="Uruchamia benchmarki",
         )
+        parser.add_argument("-p", "--prove", metavar="YAML_PATH", help="Wykonuje scenariusz dowodowy YAML.")
         return parser
 
     @staticmethod

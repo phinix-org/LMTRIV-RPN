@@ -1,0 +1,70 @@
+# Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
+# Path: config/
+# File: axioms_protothetic.yaml
+# Version: 0.2.2
+# Created: 2026-12-31
+# Last Modified: 2026-12-31
+# Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
+
+axioms:
+  - id: "A1_VERUM"
+    tokens: "V"
+    description: "Aksjomat Prawdy (Verum)"
+  - id: "A2_IDENTITY"
+    tokens: "p p E @p Π"
+    description: "Aksjomat tozsamosci rownowaznosci trynarnej"
+  - id: "A3_FILTER_VERUM"
+    tokens: "V B_V V E"
+    description: "Aksjomat filtra biegunowego dla Prawdy"
+  - id: "A4_WAVE_SUPERPOSITION"
+    tokens: "V F S_int U E"
+    description: "Aksjomat interferencji falowej wyprowadzajacy U z V i F"
+
+definitions:
+  - id: "D1_NEGATION"
+    symbol: "N"
+    category: "s/s"
+    tokens: "F E"
+    description: "Negacja symetryczna N(p) = E(p, F)"
+  - id: "D2_IDENTITY_OP"
+    symbol: "I_op"
+    category: "s/s"
+    tokens: "V E"
+    description: "Operator identycznosci zdaniowej I_op(p) = E(p, V)"
+  - id: "D3_POLAR_FALSE"
+    symbol: "B_F"
+    category: "s/s"
+    tokens: "N B_V"
+    description: "Filtr biegunowy Falszu B_F(p) = B_V(N(p))"
+  - id: "D4_CONJUNCTION"
+    symbol: "K"
+    category: "s/(s,s)"
+    tokens: "OVER OVER SWAP B_V SWAP B_V S_int B_V ROT B_F ROT B_F S_int B_V S_int"
+    description: "Koniunkcja L3 wyprowadzona z E, B_V, S_int"
+  - id: "D5_ALTERNATION"
+    symbol: "A_alt"
+    category: "s/(s,s)"
+    tokens: "SWAP N SWAP N K N"
+    description: "Alternatywa L3: A_alt(p,q) = N(K(N(p), N(q)))"
+  - id: "D6_IMPLICATION"
+    symbol: "C_imp"
+    category: "s/(s,s)"
+    tokens: "OVER SWAP K E"
+    description: "Implikacja L3: C_imp(p,q) = E(p, K(p,q))"
+  - id: "D7_REPLICATION"
+    symbol: "B"
+    category: "s/(s,s)"
+    tokens: "SWAP C_imp"
+    description: "Implikacja odwrotna: B(p,q) = C_imp(q,p)"
+  - id: "D8_EXCLUSION"
+    symbol: "J"
+    category: "s/(s,s)"
+    tokens: "E N"
+    description: "Ekskluzja / roznica symetryczna: J(p,q) = N(E(p,q))"
+  - id: "D9_BINEGATION"
+    symbol: "X_bin"
+    category: "s/(s,s)"
+    tokens: "A_alt N"
+    description: "Binegacja (strzalka Peirce'a): X_bin(p,q) = N(A_alt(p,q))"
+
+# End of axioms_protothetic.yaml
