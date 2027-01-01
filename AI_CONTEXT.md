@@ -4,32 +4,62 @@ hide_from_menu: false
 ---
 
 <!--
-Project: LMTRIV-RPN
+Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
 Path: /
 File: AI_CONTEXT.md
-Version: 0.9.0
+Version: 1.0.0
 Created: 2026-12-29
 Last Modified: 2026-12-31
 Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
 -->
 
-# AI_CONTEXT.md — Session Checkpoint & API Map
+# AI_CONTEXT.md — Session Checkpoint & System Dataflow
 
-Current stage: **Phase 5 Complete — Full Protothetic (A1–A4, D1–D9), Ontology (ε, =), and Mereology (cz, ing, zw, Kl) Verified (`v0.2.0`)** (`[RPN-STEP-106]`).
+Current stage: **Milestone v0.2.0 Complete — Ready for Independent Code Audit & Comment Translation** (`[RPN-STEP-122]`).
 
-## 1. Completed Phases (`main` branch)
+---
 
-* **Phases 1–4 (`v0.1.0` — `HUMAN-VERIFIED`):** Full syntactic kernel (`core/`), CLI runner (`cli/lmtriv_rpn.py`), 16 dot gates `[2x2]`, ternary semantic auditor, and `LmtrivBenchmarkRunner` (`lmtriv -b`).
-* **Phase 5 (`v0.2.0` — `AGENT-GEN`):**
-  * `config/axioms_protothetic.yaml` (`v0.2.2`) — Full Ternary Protothetic axioms (`A1–A4`) and definitions (`D1–D9`: `N, I_op, B_F, K, A_alt, C_imp, B, J, X_bin`).
-  * `config/axioms_ontology_mereo.yaml` (`v0.2.2`) — Full Ontology (`ε, =`) and Mereology (`cz, ing, zw, Kl`) schemas.
-  * `sandbox/axiom_loader.py` (`v0.1.0`) — `YamlAxiomLoader(yaml_path).load_into(dictionary, notebook)`.
-  * `tests/test_phase5_axioms.py` (`v0.2.0`) — `TestPhase5Axioms` (16/16 tests `OK`).
+## 1. End-to-End System Dataflow (`[Flow-And-Reasoning-Graphs:]`)
 
-## 2. Recommended Commit Message
+```mermaid
+flowchart TD
+    CFG["config/base_alphabet.yaml"] --> YLOAD["sandbox/yaml_loader.py<br/>(YamlConfigLoader)"]
+    YLOAD --> DICT["core/dictionary.py<br/>(Closed SymbolDictionary)"]
+    DICT --> ORCH["core/orchestrator.py<br/>(LmtrivOrchestrator)"]
 
-```text
-[RPN-STEP-106] Complete Phase 5 full Protothetic (D1-D9), Ontology, and Mereology YAML suites
+    CLI["cli/lmtriv_rpn.py<br/>(lmtriv -c / -i / -b / -p)"] --> ORCH
+    CLI -- "-p <scenario.yaml>" --> ALOAD["sandbox/axiom_loader.py<br/>(YamlAxiomLoader)"]
+    CLI -- "-b" --> BENCH["sandbox/benchmark_runner.py<br/>(LmtrivBenchmarkRunner)"]
+
+    SCEN["config/axioms_*.yaml<br/>(axioms, definitions, steps)"] --> ALOAD
+    ALOAD --> PARSER["core/parser.py<br/>(RpnParser + stack_ops + quantifier_ops)"]
+    DICT --> PARSER
+    PARSER --> AST["core/ast_nodes.py<br/>(AtomNode, AppNode, ForallNode)"]
+
+    AST --> DIR["core/directives_*.py<br/>(Det, Sub, Dis, Def, Ext)"]
+    DIR -- "Def registers functor" --> DICT
+    DIR -- "Validates category 's'" --> NB["core/notebook.py<br/>(Immutable ProofNotebook)"]
+
+    NB -- "Regression audit only" --> ORACLE["core/oracle_l3.py<br/>(TernaryOracleL3: {V, U, F})"]
+    GATES["core/gates_2x2.py<br/>(16 Dot Gates [2x2])"] --> ORACLE
 ```
+
+---
+
+## 2. Canonical References & Entry Points
+
+* **API & Variable Dictionary:** See `API_INDEX.md` (`v0.1.0`) for exact class signatures, methods, and canonical variable names.
+* **Directory Map:** See `PROJECT_TREE.md` (`v0.9.0`) for all 18 Python modules, 3 YAML configurations, and 19 bilingual documentation pairs.
+* **Test Suite:** `python3 -m unittest discover -s tests -p "test_*.py" -v` (16 unit tests across `test_phase1`–`test_phase5`, status: `OK`).
+* **Public Repositories:** [GitLab](https://stn.pl "GitLab LMTRIV-RPN"), [GitHub](https://github.com "GitHub LMTRIV-RPN"), [MkDocs](https://phinix.org "MkDocs LMTRIV-RPN").
+
+---
+
+## 3. Onboarding Protocol for Independent Audit Session
+
+1. **Cross-Audit Against `API_INDEX.md`:** Verify every class, method signature, and variable name across `core/`, `sandbox/`, `cli/`, and `tests/`.
+2. **Translate Code Comments & Docstrings:** Translate all Polish inline comments, docstrings, and user-facing messages into precise technical English while preserving `CODING_STANDARDS` headers.
+3. **Hardening Negative Verification (`v0.3.0`):** Ensure malformed YAML scenarios or invalid deduction steps return structured negative verification reports instead of raw Python tracebacks.
+4. **Open Deductive Tree Enforcement (`v0.3.0`):** Enforce that new theorems derive strictly from the verified `ProofNotebook` dependency graph.
 
 <!-- End of AI_CONTEXT.md -->
