@@ -7,7 +7,7 @@ hide_from_menu: false
 Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
 Path: /
 File: PROJECT_TREE.md
-Version: 0.9.0
+Version: 1.0.1
 Created: 2026-12-28
 Last Modified: 2026-12-31
 Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
@@ -118,14 +118,30 @@ lmtriv-rpn/
 ## Layer Isolation & Data Flow Graph (`[HAL-Priority:]`, `[Flow-And-Reasoning-Graphs:]`)
 
 ```mermaid
+
 flowchart TD
-    CLI["cli/lmtriv_rpn.py<br/>(lmtriv-rpn / lmtriv)"] --> LOADER["sandbox/yaml_loader.py<br/>(YamlConfigLoader)"]
-    YAML["config/base_alphabet.yaml"] --> LOADER
-    LOADER --> DICT["core/dictionary.py<br/>(SymbolDictionary)"]
+    CFG_ALPHA["config/base_alphabet.yaml"] --> YLOAD["sandbox/yaml_loader.py<br/>(YamlConfigLoader)"]
+    YLOAD --> DICT["core/dictionary.py<br/>(Closed SymbolDictionary)"]
     CAT["core/categories.py<br/>(AjdukiewiczCategory)"] --> DICT
+    EXC["core/exceptions.py<br/>(LmtrivError Hierarchy)"] --> DICT
+
     DICT --> ORCH["core/orchestrator.py<br/>(LmtrivOrchestrator)"]
-    ORCH --> PARSER["core/parser.py [PLANNED]"]
-    PARSER --> KERNEL["core/directives.py [PLANNED]"]
+    DICT ----> PARSER["core/parser.py<br/>(RpnParser + stack_ops + quantifier_ops)"]
+
+    CLI["cli/lmtriv_rpn.py<br/>(lmtriv -c / -i / -b / -p)"] --> ORCH
+    CLI -- "-b" --> BENCH["sandbox/benchmark_runner.py<br/>(LmtrivBenchmarkRunner)"]
+    CLI -- "-p" --> ALOAD["sandbox/axiom_loader.py<br/>(YamlAxiomLoader)"]
+    CFG_AX["config/axioms_*.yaml<br/>(Protothetic, Ontology, Mereology)"] --> ALOAD
+
+    ALOAD --> PARSER
+    PARSER --> AST["core/ast_nodes.py<br/>(AtomNode, AppNode, ForallNode)"]
+    AST --> DIR["core/directives_*.py<br/>(Det, Sub, Dis, Def, Ext)"]
+    DIR -. "Def registers functor" .-> DICT
+    GATES["core/gates_2x2.py<br/>(16 Dot Gates [2x2])"] --> ORACLE
+    DIR -- "Validates category 's'" --> NB["core/notebook.py<br/>(Immutable ProofNotebook)"]
+
+    NB -- "Regression audit only" --> ORACLE["core/oracle_l3.py<br/>(TernaryOracleL3: {V, U, F})"]
+
 ```
 
 <!-- End of PROJECT_TREE.md -->
