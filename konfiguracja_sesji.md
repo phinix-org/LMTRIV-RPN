@@ -1,5 +1,5 @@
 ---
-position: 0610
+position: 0520
 hide_from_menu: false
 ---
 
@@ -14,7 +14,7 @@ Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
 -->
 
 
-# Konfiguracja sesji.
+# Konfiguracja sesji tłumaczeniowej.
 
 ### KONFIGURACJA SESJI TŁUMACZENIOWEJ — `LMTRIV-RPN` (`v0.2.1`)
 
