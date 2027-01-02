@@ -1,9 +1,9 @@
 # Project: LMTRIV-RPN (Leśniewski's Mereological Ternary Reistic Inscriptional Verifier in RPN)
 # Path: core/
 # File: gates_2x2.py
-# Version: 0.1.0
+# Version: 0.2.0
 # Created: 2026-12-30
-# Last Modified: 2026-12-30
+# Last Modified: 2027-01-02
 # Ownership: AGENT-GEN (Awaiting HUMAN-VERIFIED)
 
 from dataclasses import dataclass
@@ -16,29 +16,30 @@ class DotGate2x2:
 
     symbol: str
     name: str
-    dots: Tuple[bool, bool, bool, bool]
+    dots: Tuple[str, str, str, str]
+    # dots: Tuple[bool, bool, bool, bool]
 
 class LesniewskiGateBank2x2:
     """Bank 16 dwuwejsciowych bramek kropkowych Lesniewskiego [2x2]."""
 
     VALID_SIGNALS: Tuple[str, ...] = ("V", "U", "F")
     GATES: Dict[str, DotGate2x2] = {
-        "V_2": DotGate2x2("V_2", "Verum", (True, True, True, True)),
-        "F_2": DotGate2x2("F_2", "Falsum", (False, False, False, False)),
-        "E": DotGate2x2("E", "Equivalence", (True, False, False, True)),
-        "J": DotGate2x2("J", "Exclusion", (False, True, True, False)),
-        "K": DotGate2x2("K", "Conjunction", (True, False, False, False)),
-        "D": DotGate2x2("D", "Disjunction", (False, True, True, True)),
-        "A": DotGate2x2("A", "Alternation", (True, True, True, False)),
-        "X": DotGate2x2("X", "Binegation", (False, False, False, True)),
-        "C_imp": DotGate2x2("C_imp", "Implication", (True, False, True, True)),
-        "L": DotGate2x2("L", "LeftInhibition", (False, True, False, False)),
-        "B": DotGate2x2("B", "Replication", (True, True, False, True)),
-        "R": DotGate2x2("R", "RightInhibition", (False, False, True, False)),
-        "I": DotGate2x2("I", "LeftProjection", (True, True, False, False)),
-        "G": DotGate2x2("G", "LeftNegation", (False, False, True, True)),
-        "H": DotGate2x2("H", "RightProjection", (True, False, True, False)),
-        "M": DotGate2x2("M", "RightNegation", (False, True, False, True)),
+        "V_2": DotGate2x2("V_2", "Verum", ("V", "V", "V", "V")),
+        "F_2": DotGate2x2("F_2", "Falsum", ("F", "F", "F", "F")),
+        "E": DotGate2x2("E", "Equivalence", ("V", "F", "F", "V")),
+        "J": DotGate2x2("J", "Exclusion", ("F", "V", "V", "F")),
+        "K": DotGate2x2("K", "Conjunction", ("V", "F", "F", "F")),
+        "D": DotGate2x2("D", "Disjunction", ("F", "V", "V", "V")),
+        "A": DotGate2x2("A", "Alternation", ("V", "V", "V", "F")),
+        "X": DotGate2x2("X", "Binegation", ("F", "F", "F", "V")),
+        "C_imp": DotGate2x2("C_imp", "Implication", ("V", "F", "V", "V")),
+        "L": DotGate2x2("L", "LeftInhibition", ("F", "V", "F", "F")),
+        "B": DotGate2x2("B", "Replication", ("V", "V", "F", "V")),
+        "R": DotGate2x2("R", "RightInhibition", ("F", "F", "V", "F")),
+        "I": DotGate2x2("I", "LeftProjection", ("V", "V", "F", "F")),
+        "G": DotGate2x2("G", "LeftNegation", ("F", "F", "V", "V")),
+        "H": DotGate2x2("H", "RightProjection", ("V", "F", "V", "F")),
+        "M": DotGate2x2("M", "RightNegation", ("F", "V", "F", "V")),
     }
 
     @classmethod

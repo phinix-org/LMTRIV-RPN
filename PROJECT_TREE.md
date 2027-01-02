@@ -19,13 +19,15 @@ This file defines the canonical directory layout and module map for **`LMTRIV-RP
 
 ```text
 lmtriv-rpn/
-├── README.md                        # Main repository documentation (English) [HUMAN-VERIFIED]
-├── README_pl.md                     # Main repository documentation (Polish) [HUMAN-VERIFIED]
+├── README.md                        # Project overview, philosophical foundations & AGPL/CC-BY-SA policy
 ├── PROJECT_TREE.md                  # Canonical directory structure and module map (this file)
 ├── CODING_STANDARDS_pl.md           # Engineering, OOP, dictionary, and audit rules (Polish) [HUMAN-VERIFIED]
 ├── CODING_STANDARDS_en.md           # Engineering, OOP, dictionary, and audit rules (English) [HUMAN-VERIFIED]
-├── AI_CONTEXT.md                    # Session context checkpoint & public API surface map
-├── pyproject.toml                   # Package config & CLI entry points (lmtriv-rpn, lmtriv)
+├── AI_CONTEXT.md                    # Session checkpoint, system dataflow & audit onboarding (v1.0.0)
+├── API_INDEX.md                     # Canonical registry of classes, methods, signatures & variables
+├── TODO.md                          # Development & audit roadmap (Polish, Phase 0–D)
+├── TODO.en.md                       # Development & audit roadmap (English, Phase 0–D)
+├── pyproject.toml                   # PEP 621 package config, build & CLI console entrypoints  (lmtriv-rpn, lmtriv)
 ├── LICENSE                          # GNU Affero General Public License v3.0 (AGPL-3.0)
 ├── LICENSE-DOCS                     # Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
 │
@@ -53,7 +55,7 @@ lmtriv-rpn/
 │
 ├── cli/                             # Terminal entry-point layer ([Entry-Point-Isolation:])
 │   ├── __init__.py                  # Package marker
-│   └── lmtriv_rpn.py                # LmtrivCliRunner (__main__, v0.2.0: exposed as 'lmtriv-rpn', 'lmtriv', flag '-b')
+│   └── lmtriv_rpn.py                # LmtrivCliRunner (__main__, v0.2.0: exposed as 'lmtriv-rpn', 'lmtriv', flags '-b', '-p')
 │
 ├── sandbox/                         # Outer I/O adapters and integration benchmarks
 │   ├── __init__.py                  # Package marker
@@ -70,6 +72,10 @@ lmtriv-rpn/
 │   └── test_phase5_axioms.py        # Phase 5 tests (full Protothetic D1-D9, Ontology & Mereology YAML suites)
 │
 └── docs/                            # Bilingual MkDocs specifications & Mermaid graphs (_pl.md / _en.md)
+    ├── ARCHITECTURAL_MANIFESTO.pl.md # Processual reism, {V, U, F}, Haar/Gabor wavelets & SWAP (Polish)
+    ├── ARCHITECTURAL_MANIFESTO.en.md # Processual reism, {V, U, F}, Haar/Gabor wavelets & SWAP (English)
+    ├── USER_GUIDE.pl.md             # CLI usage, YAML scenario authoring & negative verification (Polish)
+    ├── USER_GUIDE.en.md             # CLI usage, YAML scenario authoring & negative verification (English)
     ├── 01_exceptions_pl.md          # Specification of core/exceptions.py (Polish)
     ├── 01_exceptions_en.md          # Specification of core/exceptions.py (English)
     ├── 02_categories_pl.md          # Specification of core/categories.py (Polish)
