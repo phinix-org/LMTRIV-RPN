@@ -1,3 +1,9 @@
+---
+position: 0530
+hide_from_menu: false
+---
+
+# To Do: Założenia projektowe dla SymbolDictionary.clone() 
 #### 1. Założenia projektowe dla SymbolDictionary.clone() 
 
 Metoda `clone(self) -> "SymbolDictionary"` w klasie `SymbolDictionary` (`core/dictionary.py`) rozwiązuje problem bezpośredniego odwołania `self.dictionary._entries.values()` w `core/directive_def.py`, zachowując pełną hermetyzację obiektową i niemutowalność wpisów:
